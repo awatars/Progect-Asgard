@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Для него - Асгард</title>
+    <link rel="stylesheet" href="forHim.css" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,700;1,700&family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:ital,wght@0,300..900;1,300..900&family=Roboto+Mono:ital,wght@0,700;1,700&family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="shared.css" />
+    <link rel="stylesheet" href="outfit-editor.css">
+</head>
+  <body>
+    <header class="header">
+      <div class="LogoAndSmth">
+        <a href="index.html" class="co-logo">ASGARD</a>
+        <ul>
+          <li><a href="forHim.html" class="nav-active">Мужчины</a></li>
+          <li><a href="forHer.html">Женщины</a></li>
+          <li><a href="history.html">О бренде</a></li>
+        </ul>
+      </div>
+      <div class="navigation">
+        <div class="currency-dropdown">
+          <button class="dropdown-toggle" id="dropdownBtn">
+            <img src="https://flagcdn.com/w40/ru.png" alt="Russia" class="flag-icon" />
+            <span class="currency-text">RUB ₽</span>
+            <span class="arrow-icon" id="arrowIcon">▼</span>
+          </button>
+          <ul class="dropdown-menu" id="dropdownMenu">
+            <li class="dropdown-item">
+              <img src="https://flagcdn.com/w40/ru.png" alt="Russia" class="flag-icon" />
+              <span>Russia (RUB ₽)</span>
+            </li>
+            <li class="dropdown-item">
+              <img
+                src="https://flagcdn.com/w40/au.png"
+                alt="Australia"
+                class="flag-icon"
+              />
+              <span>Australia (AUD $)</span>
+            </li>
+            <li class="dropdown-item">
+              <img
+                src="https://flagcdn.com/w40/at.png"
+                alt="Austria"
+                class="flag-icon"
+              />
+              <span>Austria (EUR €)</span>
+            </li>
+            <li class="dropdown-item">
+              <img
+                src="https://flagcdn.com/w40/be.png"
+                alt="Belgium"
+                class="flag-icon"
+              />
+              <span>Belgium (EUR €)</span>
+            </li>
+            <li class="dropdown-item">
+              <img
+                src="https://flagcdn.com/w40/bg.png"
+                alt="Bulgaria"
+                class="flag-icon"
+              />
+              <span>Bulgaria (EUR €)</span>
+            </li>
+            <li class="dropdown-item">
+              <img
+                src="https://flagcdn.com/w40/ca.png"
+                alt="Canada"
+                class="flag-icon"
+              />
+              <span>Canada (CAD $)</span>
+            </li>
+          </ul>
+        </div>
+        <a href="#">&#128269;</a>
+        <a href="#">&#x1F464;</a>
+        <a href="#">&#128722;</a>
+      </div>
+    </header>
+
+    <div class="hero-for-him">
+      <h1>Для него</h1>
+    </div>
+
+    <div class="filters-container">
+      <div class="filter-group">
+        <label for="sizeFilter">Размер:</label>
+        <select id="sizeFilter">
+          <option value="">Все размеры</option>
+          <option value="S">S</option>
+          <option value="M">M</option>
+          <option value="L">L</option>
+          <option value="XL">XL</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label for="categoryFilter">Тип одежды:</label>
+        <select id="categoryFilter">
+          <option value="">Все типы</option>
+          <option value="мужской топ">Топы</option>
+          <option value="мужской низ">Брюки</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label for="priceFilter">Цена:</label>
+        <select id="priceFilter">
+          <option value="">Любая цена</option>
+          <option value="0-3000">До 3000 РУБ</option>
+          <option value="3000-4000">3000 - 4000 РУБ</option>
+          <option value="4000-10000">От 4000 РУБ</option>
+        </select>
+      </div>
+
+      
+      <div class="filter-group weather-toggle-group">
+        <label class="weather-toggle-label" for="weatherToggle">
+          <svg class="weather-toggle-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+            <circle cx="12" cy="12" r="4"/>
+          </svg>
+          <span class="weather-toggle-text">Подбор по погоде</span>
+          <div class="toggle-switch">
+            <input type="checkbox" id="weatherToggle" />
+            <span class="toggle-slider"></span>
+          </div>
+        </label>
+      </div>
+    </div>
+
+    <div class="PopylarWear" id="mens-wear-container">
+      
+    </div>
+
+    <div class="pagination-container">
+      <div class="pagination-controls">
+        <button
+          id="prevPageBtn"
+          class="page-btn"
+          aria-label="Предыдущая страница"
+        >
+          <svg
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M15 18L9 12L15 6"
+              stroke="currentColor"
+              stroke-width="2.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </button>
+        <span id="pageIndicator" class="page-indicator">1 / 3</span>
+        <button
+          id="nextPageBtn"
+          class="page-btn"
+          aria-label="Следующая страница"
+        >
+          <svg
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M9 6L15 12L9 18"
+              stroke="currentColor"
+              stroke-width="2.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="spam">
+      <div class="spam-image">
+        <img
+          src="./img/Asgard/живые фоточки/2026-05-21 23.51.16.jpg"
+          alt="Специальные предложения"
+        />
+      </div>
+      <div class="spam-content">
+        <h3>Подпишитесь, чтобы получать<br />специальные предложения.</h3>
+        <form class="spam-form">
+          <input type="email" placeholder="Электронная почта" required />
+          <button type="submit" class="spam-btn">
+            <span>&#9993;</span>
+            <p>Подписаться</p>
+          </button>
+        </form>
+        <p class="spam-disclaimer">
+          Подпишитесь на нашу рассылку, чтобы мгновенно получить промокод на
+          скидку 10% на ваш первый заказ. Проверьте свою почту через несколько
+          минут (в том числе во время акций)!
+        </p>
+      </div>
+    </div>
+
+    <footer>
+      
+    </footer>
+
+    <script type="module" src="js/pages/ForHimPage.js"></script>
+  </body>
+</html>

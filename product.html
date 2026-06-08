@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Товар — Асгард</title>
+    <meta name="description" content="Страница товара Asgard Clothiers" />
+    <link rel="stylesheet" href="product.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:ital,wght@0,300..900;1,300..900&family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="shared.css" />
+    <link rel="stylesheet" href="outfit-editor.css">
+</head>
+  <body>
+
+    
+    <header class="header">
+      <div class="LogoAndSmth">
+        <a href="index.html" class="co-logo">ASGARD</a>
+        <ul>
+          <li><a href="forHim.html">Мужчины</a></li>
+          <li><a href="forHer.html">Женщины</a></li>
+          <li><a href="history.html">О бренде</a></li>
+        </ul>
+      </div>
+      <div class="navigation">
+        <div class="currency-dropdown">
+          <button class="dropdown-toggle" id="dropdownBtn">
+            <img src="https://flagcdn.com/w40/ru.png" alt="Russia" class="flag-icon" />
+            <span class="currency-text">RUB ₽</span>
+            <span class="arrow-icon" id="arrowIcon">▼</span>
+          </button>
+          <ul class="dropdown-menu" id="dropdownMenu">
+            <li class="dropdown-item">
+              <img src="https://flagcdn.com/w40/ru.png" alt="Russia" class="flag-icon" />
+              <span>Russia (RUB ₽)</span>
+            </li>
+            <li class="dropdown-item">
+              <img src="https://flagcdn.com/w40/au.png" alt="Australia" class="flag-icon" />
+              <span>Australia (AUD $)</span>
+            </li>
+            <li class="dropdown-item">
+              <img src="https://flagcdn.com/w40/at.png" alt="Austria" class="flag-icon" />
+              <span>Austria (EUR €)</span>
+            </li>
+            <li class="dropdown-item">
+              <img src="https://flagcdn.com/w40/be.png" alt="Belgium" class="flag-icon" />
+              <span>Belgium (EUR €)</span>
+            </li>
+            <li class="dropdown-item">
+              <img src="https://flagcdn.com/w40/bg.png" alt="Bulgaria" class="flag-icon" />
+              <span>Bulgaria (EUR €)</span>
+            </li>
+            <li class="dropdown-item">
+              <img src="https://flagcdn.com/w40/ca.png" alt="Canada" class="flag-icon" />
+              <span>Canada (CAD $)</span>
+            </li>
+          </ul>
+        </div>
+        <a href="#">&#128269;</a>
+        <a href="#">&#x1F464;</a>
+        <a href="#">&#128722;</a>
+      </div>
+    </header>
+
+    
+    <nav class="breadcrumb" id="breadcrumb">
+      <a href="index.html">Главная</a>
+      <span class="bc-sep">›</span>
+      <a href="#" id="bcCategory">Каталог</a>
+      <span class="bc-sep">›</span>
+      <span id="bcTitle">Товар</span>
+    </nav>
+
+    
+    <div class="page-loader" id="pageLoader">
+      <div class="loader-spinner"></div>
+    </div>
+
+    
+    <main class="product-page" id="productPage" style="display:none">
+
+      
+      <section class="product-gallery">
+        <div class="gallery-thumbnails" id="galleryThumbs">
+          <img class="thumb active" id="thumb1" src="" alt="Фото 1" />
+          <img class="thumb" id="thumb2" src="" alt="Фото 2" />
+        </div>
+        <div class="gallery-main">
+          <img id="mainProductImage" src="" alt="" />
+        </div>
+      </section>
+
+      
+      <section class="product-details">
+
+        
+        <div class="product-top-meta">
+          <span class="product-brand-tag" id="productBrand">Asgard Clothiers</span>
+          <span class="product-category-tag" id="productCategory"></span>
+        </div>
+
+        
+        <h1 class="product-title-big" id="productTitle">Загрузка...</h1>
+
+        
+        <div class="product-rating-row">
+          <div class="stars" id="productStars">★★★★★</div>
+          <span class="rating-value" id="productRatingValue">5.0</span>
+        </div>
+
+        
+        <div class="price-block">
+          <span class="price-current" id="productPrice" data-price-rub="">—</span>
+        </div>
+
+        <hr class="divider" />
+
+        
+        <div class="size-section">
+          <div class="size-header">
+            <span class="size-label">Размер</span>
+            <span class="size-guide-link">Таблица размеров</span>
+          </div>
+          <div class="size-grid" id="sizeGrid">
+            
+          </div>
+        </div>
+
+        
+        <button class="add-to-cart-btn" id="addToCartBtn">
+          <span>Добавить в корзину</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <path d="M16 10a4 4 0 01-8 0"/>
+          </svg>
+        </button>
+
+        <div class="wishlist-row">
+          <button class="wishlist-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/>
+            </svg>
+            В избранное
+          </button>
+        </div>
+
+        <hr class="divider" />
+
+        
+        <div class="product-description-block">
+          <h3 class="desc-title">О товаре</h3>
+          <p class="product-desc-text" id="productDescription"></p>
+        </div>
+
+        <hr class="divider" />
+
+        
+        <div class="shipping-info">
+          <div class="shipping-row">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <rect x="1" y="3" width="15" height="13"/>
+              <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/>
+              <circle cx="5.5" cy="18.5" r="2.5"/>
+              <circle cx="18.5" cy="18.5" r="2.5"/>
+            </svg>
+            <div>
+              <strong>Бесплатная доставка</strong>
+              <p>от 5 000 ₽ по всей России</p>
+            </div>
+          </div>
+          <div class="shipping-row">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <polyline points="23 4 23 10 17 10"/>
+              <path d="M20.49 15a9 9 0 11-2.12-9.36L23 10"/>
+            </svg>
+            <div>
+              <strong>Возврат в течение 30 дней</strong>
+              <p>Лёгкий возврат без вопросов</p>
+            </div>
+          </div>
+          <div class="shipping-row">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+            <div>
+              <strong>Гарантия качества</strong>
+              <p>Каждая вещь проходит контроль качества</p>
+            </div>
+          </div>
+        </div>
+
+      </section>
+    </main>
+
+    
+    <div class="spam">
+      <div class="spam-image">
+        <img src="./img/Asgard/живые фоточки/2026-05-21 23.51.16.jpg" alt="Специальные предложения" />
+      </div>
+      <div class="spam-content">
+        <h3>Подпишитесь, чтобы получать<br />специальные предложения.</h3>
+        <form class="spam-form">
+          <input type="email" placeholder="Электронная почта" required />
+          <button type="submit" class="spam-btn">
+            <span>&#9993;</span>
+            <p>Подписаться</p>
+          </button>
+        </form>
+        <p class="spam-disclaimer">
+          Подпишитесь на нашу рассылку, чтобы мгновенно получить промокод на
+          скидку 10% на ваш первый заказ.
+        </p>
+      </div>
+    </div>
+
+    <footer></footer>
+    <script type="module" src="js/pages/ProductPage.js"></script>
+  </body>
+</html>

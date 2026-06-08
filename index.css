@@ -1,0 +1,842 @@
+* {
+  padding: 0;
+  margin: 0;
+}
+:root {
+  --snow: #fafafa;
+  --glacier: #f0f4f8;
+  --dark-slate: #2d3748;
+  --stone-gray: #4a5568;
+  --A-Warm-Sunset: #dd6b20;
+  --blue: #3182ce;
+}
+body {
+  font-family: "Red Hat Displa", sans-serif;
+  background: var(--snow);
+}
+.header {
+  display: flex;
+  justify-content: space-between;
+  background: var(--glacier);
+  padding: 20px;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  height: 100px;
+}
+.LogoAndSmth {
+  display: flex;
+  gap: 150px;
+  padding: 10px;
+  align-items: center;
+}
+.co-logo {
+  font-family: "Red Hat Display", sans-serif;
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: -0.5px;
+  color: #1a3622;
+  text-decoration: none;
+}
+a {
+  text-decoration: none;
+  color: var(--blue);
+}
+li {
+  list-style-type: none;
+}
+.LogoAndSmth ul {
+  gap: 20px;
+  display: flex;
+}
+.navigation {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+.dropdown-toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 600;
+  color: #333;
+  padding: 10px;
+  font-family: inherit;
+}
+
+.flag-icon {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid #e0e0e0;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  right: 0;
+  background-color: #ffffff;
+  min-width: 260px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  border-radius: 12px;
+  padding: 12px 0;
+  list-style: none;
+  z-index: 1001;
+}
+.dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 20px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.dropdown-item:hover {
+  background: var(--glacier);
+}
+
+.dropdown-item span {
+  font-size: 14px;
+  color: var(--dark-slate);
+}
+.dropdown-menu.show {
+  display: block;
+}
+.greetings {
+  box-sizing: border-box;
+  padding-top: 150px;
+  min-width: 100%;
+  min-height: 870px;
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0.15)),
+    url("./img/Asgard/живые фоточки/2026-05-21 23.48.33.jpg");
+  background-size: cover;
+  background-position: center 10px;
+  background-repeat: no-repeat;
+  font-size: 35px;
+  color: var(--snow);
+  font-family: "Roboto Mono", sans-serif;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 30px;
+}
+
+.greetings h1 {
+  font-family: "Unbounded", sans-serif;
+}
+.greetings-btn {
+  margin-top: 20px;
+  gap: 10px;
+}
+.greetings-btn button {
+  cursor: pointer;
+  padding: 20px 40px;
+  border-radius: 5px;
+  border: #fff;
+}
+.section-title {
+  font-size: 35px;
+  font-weight: 700;
+  color: var(--dark-slate);
+  text-align: left;
+  margin: 50px 0 0 50px;
+  letter-spacing: 0.5px;
+}
+
+.PopylarWear {
+  display: grid;
+  
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 30px; 
+  padding: 56px 48px;
+}
+
+.product-image-wrapper {
+  position: relative;
+  width: 100%;
+  height: 500px;
+  background: #f4f4f4;
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+
+.product-image-wrapper img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 0.4s ease;
+}
+
+.product-image-wrapper .hover-img {
+  opacity: 0;
+}
+
+.OneOfThePopylarWear.has-hover:hover .main-img {
+  opacity: 0;
+}
+
+.OneOfThePopylarWear.has-hover:hover .hover-img {
+  opacity: 1;
+}
+
+.product-info {
+  display: flex;
+  flex-direction: column;
+  padding: 0 4px;
+}
+
+.brand-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.product-brand {
+  color: #7a7a7a;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.product-rating {
+  color: #1a3622;
+  font-size: 14px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.product-title {
+  color: #0b1a10;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.4;
+  margin-bottom: 8px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.product-price {
+  color: #555555;
+  font-size: 15px;
+  font-weight: 500;
+  margin-bottom: 0 !important;
+  padding: 0 !important;
+}
+
+
+.RecomendCategories {
+  padding: 40px 48px;
+}
+
+.categories-title {
+  font-size: 35px;
+  font-weight: 700;
+  color: var(--dark-slate);
+  text-align: center;
+  margin-bottom: 30px;
+  letter-spacing: 0.5px;
+}
+
+.all-Categories {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.category-card {
+  position: relative;
+  display: block;
+  border-radius: 8px;
+  overflow: hidden;
+  height: 480px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.category-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.category-card:hover img {
+  transform: scale(1.05);
+}
+
+.category-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 30px 20px 20px;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.55) 0%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+.category-overlay h3 {
+  color: var(--snow);
+  font-size: 20px;
+  font-weight: 700;
+  font-family: "Red Hat Display", sans-serif;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.4);
+  margin-bottom: 0;
+}
+
+.category-arrow {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 36px;
+  height: 36px;
+  background: var(--snow);
+  color: var(--dark-slate);
+  border-radius: 50%;
+  font-size: 16px;
+  transition:
+    transform 0.3s ease,
+    background 0.3s ease;
+  flex-shrink: 0;
+}
+
+.category-card:hover .category-arrow {
+  transform: translateX(4px);
+  background: var(--A-Warm-Sunset);
+  color: #fff;
+}
+
+
+.OurHistory {
+  position: relative;
+  min-height: 560px;
+  background-image: url("./img/Asgard/живые фоточки/2026-05-21 23.50.42.jpg");
+  background-size: cover;
+  background-position: center right;
+  background-repeat: no-repeat;
+  display: flex;
+  align-items: center;
+  padding: 60px 48px;
+  overflow: hidden;
+}
+
+
+.OurHistory::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to right,
+    rgba(250, 250, 250, 0.92) 0%,
+    rgba(250, 250, 250, 0.75) 35%,
+    rgba(250, 250, 250, 0.15) 65%,
+    transparent 100%
+  );
+  z-index: 1;
+}
+
+.history-text {
+  position: relative;
+  z-index: 2;
+  max-width: 50%;
+  padding-right: 40px;
+}
+
+.history-text h3 {
+  font-size: 38px;
+  font-weight: 700;
+  margin-bottom: 24px;
+  background: linear-gradient(135deg, var(--dark-slate) 40%, #b8875a 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.history-text p {
+  font-family: "Red Hat Display", sans-serif;
+  font-size: 25px;
+  line-height: 1.8;
+  margin-bottom: 32px;
+  background: linear-gradient(to right, var(--stone-gray) 50%, #c4976a 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.history-btn {
+  display: inline-block;
+  padding: 16px 36px;
+  background: var(--dark-slate);
+  color: var(--snow);
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 600;
+  border-radius: 6px;
+  letter-spacing: 0.3px;
+  transition:
+    background 0.3s ease,
+    transform 0.2s ease;
+  margin-bottom: 0;
+}
+
+.history-btn:hover {
+  background: #b8875a;
+  transform: translateY(-2px);
+}
+
+
+
+
+.faq-container {
+  max-width: 800px;
+  padding: 20px;
+  background-color: var(--snow);
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  font-family:
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+}
+
+
+.faq-item {
+  margin-bottom: 15px;
+  background-color: var(--glacier);
+  border-radius: 8px;
+  overflow: hidden;
+  border-left: 4px solid transparent;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+
+.faq-item:hover {
+  border-left-color: var(--blue-glacier);
+}
+
+.faq-item.active {
+  border-left-color: var(--sunset);
+  background-color: #e8eef3;
+}
+
+
+.faq-question {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 20px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--dark-slate);
+  transition: color 0.3s ease;
+}
+
+.faq-question:hover {
+  color: var(--blue-glacier);
+}
+
+
+.faq-arrow {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-width: 32px;
+  max-width: 32px;
+  height: 32px;
+  background-color: var(--dark-slate);
+  color: var(--snow);
+  border-radius: 50%;
+  font-size: 12px;
+  margin-left: 15px;
+  transition:
+    transform 0.4s ease,
+    background-color 0.3s ease;
+}
+
+
+.faq-item.active .faq-arrow {
+  transform: rotate(180deg);
+  background-color: var(--sunset);
+}
+
+
+.faq-answer-wrapper {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.faq-item.active .faq-answer-wrapper {
+  grid-template-rows: 1fr;
+}
+
+
+.faq-answer {
+  overflow: hidden;
+  color: var(--stone-gray);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.faq-answer p {
+  margin: 0;
+  padding: 0 20px 20px 20px;
+}
+
+.ourhelp {
+  background: var(--glacier);
+  padding: 40px 48px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 500px;
+}
+
+.btn-help {
+  background: var(--sunset);
+  border-radius: 6px;
+  letter-spacing: 0.3px;
+  transition:
+    background 0.3s ease,
+    transform 0.2s ease;
+  margin-bottom: 0;
+  padding: 16px 36px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: "Red Hat Display", sans-serif;
+}
+
+.btn-help:hover {
+  background: #b8875a;
+  transform: translateY(-2px);
+}
+.faq-title h3,
+p,
+button {
+  font-family: "Red Hat Display", sans-serif;
+}
+.faq-title h3 {
+  font-size: 38px;
+  font-weight: 700;
+  margin-bottom: 24px;
+}
+.faq-title p {
+  font-size: 17px;
+  line-height: 1.8;
+  margin-bottom: 32px;
+}
+
+
+.spam {
+  display: flex;
+  background-color: var(--snow);
+  min-height: 400px;
+}
+
+.spam-image {
+  flex: 1;
+  max-width: 50%;
+}
+
+.spam-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.spam-content {
+  flex: 1;
+  padding: 80px 60px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.spam-content h3 {
+  font-family: "Red Hat Display", sans-serif;
+  color: #0b1a10;
+  font-size: 36px;
+  font-weight: 700;
+  margin-bottom: 40px;
+  line-height: 1.3;
+}
+
+.spam-form {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.spam-form input[type="email"] {
+  flex: 1;
+  padding: 16px 20px;
+  border: 1px solid #e2e8f0;
+  border-radius: 4px;
+  font-size: 16px;
+  font-family: inherit;
+  color: var(--dark-slate);
+  background-color: #f8fafc;
+  outline: none;
+}
+
+.spam-form input[type="email"]::placeholder {
+  color: #a0aec0;
+}
+
+.spam-form input[type="email"]:focus {
+  border-color: #1a3622;
+}
+
+.spam-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background-color: #1a3622; 
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  padding: 0 30px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.spam-btn:hover {
+  background-color: #0b1a10;
+}
+
+.spam-btn p {
+  margin: 0;
+  color: #fff;
+}
+
+.spam-disclaimer {
+  font-size: 12px;
+  color: #718096;
+  line-height: 1.6;
+  margin-bottom: 0 !important;
+}
+
+
+
+
+@media (max-width: 1023px) {
+  .section-title {
+    font-size: 26px;
+    margin: 32px 0 0 20px;
+  }
+
+  
+  .PopylarWear {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    padding: 32px 20px;
+  }
+
+  .product-image-wrapper {
+    height: 340px;
+  }
+
+  
+  .RecomendCategories {
+    padding: 32px 20px;
+  }
+
+  .categories-title {
+    font-size: 26px;
+    margin-bottom: 20px;
+  }
+
+  .all-Categories {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+
+  .category-card {
+    height: 360px;
+  }
+
+  
+  .OurHistory {
+    padding: 40px 20px;
+    min-height: auto;
+    background-image: none !important;
+    background-color: var(--snow);
+  }
+
+  .OurHistory::before {
+    display: none;
+  }
+
+  .history-text {
+    max-width: 100%;
+    padding-right: 0;
+  }
+
+  .history-text h3 {
+    font-size: 28px;
+    margin-bottom: 16px;
+  }
+
+  .history-text p {
+    font-size: 16px;
+    line-height: 1.7;
+    margin-bottom: 24px;
+  }
+
+  
+  .spam {
+    flex-direction: column;
+    min-height: auto;
+  }
+
+  .spam-image {
+    max-width: 100%;
+    height: 240px;
+  }
+
+  .spam-content {
+    padding: 40px 20px;
+  }
+
+  .spam-content h3 {
+    font-size: 26px;
+    margin-bottom: 24px;
+  }
+
+  .spam-form {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .spam-btn {
+    padding: 16px;
+    justify-content: center;
+  }
+}
+
+
+@media (max-width: 767px) {
+  
+  .greetings {
+    min-height: 480px;
+    padding-top: 100px;
+    gap: 20px;
+  }
+
+  .greetings h1 {
+    font-size: 22px;
+    text-align: center;
+    padding: 0 16px;
+  }
+
+  .greetings p {
+    font-size: 14px;
+    text-align: center;
+    padding: 0 20px;
+  }
+
+  .greetings-btn {
+    display: flex;
+    flex-direction: row;
+    gap: 12px;
+    width: 100%;
+    justify-content: center;
+    padding: 0 20px;
+  }
+
+  .greetings-btn a {
+    flex: 1;
+    max-width: 160px;
+  }
+
+  .greetings-btn button {
+    width: 100%;
+    padding: 14px 10px;
+    font-size: 14px;
+  }
+
+  
+  .PopylarWear {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    padding: 24px 12px;
+  }
+
+  .product-image-wrapper {
+    height: 220px;
+    margin-bottom: 8px;
+  }
+
+  .product-title {
+    font-size: 13px;
+    margin-bottom: 4px;
+  }
+
+  .product-price {
+    font-size: 13px;
+  }
+
+  
+  .all-Categories {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .category-card {
+    height: 260px;
+  }
+
+  .category-overlay {
+    padding: 20px 16px 16px;
+  }
+
+  .category-overlay h3 {
+    font-size: 17px;
+  }
+
+  .category-arrow {
+    width: 32px;
+    height: 32px;
+    font-size: 14px;
+  }
+}

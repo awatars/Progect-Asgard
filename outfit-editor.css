@@ -1,0 +1,519 @@
+/* ── Outfit Editor: стилистика сайта Asgard ──────────────────────────────
+   Цвета из :root сайта:
+   --snow:         #fafafa    (основной фон)
+   --glacier:      #f0f4f8    (фон шапки/панелей)
+   --dark-slate:   #2d3748    (основной тёмный текст)
+   --stone-gray:   #4a5568    (серый текст)
+   #1a3622                    (брендовый тёмно-зелёный, кнопки/акценты)
+   #24492e                    (hover зелёного)
+   #f0f7f0                    (светло-зелёный фон выделения)
+   #e8e8e8                    (разделители)
+   --rose:         #b7536a    (акцент женской линейки)
+   ─────────────────────────────────────────────────────────────────────── */
+
+/* ── Overlay ───────────────────────────── */
+.oe-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(45, 55, 72, 0.55);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  z-index: 9000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+.oe-overlay.open {
+  opacity: 1;
+  pointer-events: all;
+}
+
+/* ── Modal ─────────────────────────────── */
+.oe-modal {
+  position: relative;
+  width: min(980px, 96vw);
+  max-height: 90vh;
+  background: #fff;
+  border-radius: 20px;
+  border: 1px solid #e8e8e8;
+  box-shadow: 0 20px 60px rgba(45,55,72,0.18), 0 4px 16px rgba(0,0,0,0.08);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transform: translateY(28px) scale(0.97);
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.oe-overlay.open .oe-modal {
+  transform: translateY(0) scale(1);
+}
+
+/* ── Header ───────────────────────────── */
+.oe-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 28px 18px;
+  background: #fff;
+  border-bottom: 1px solid #e8e8e8;
+  flex-shrink: 0;
+}
+.oe-header-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.oe-header-icon {
+  width: 40px;
+  height: 40px;
+  background: #f0f7f0;
+  border-radius: 12px;
+  border: 1px solid rgba(26, 54, 34, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.oe-header-icon svg {
+  width: 20px;
+  height: 20px;
+  stroke: #1a3622;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.oe-header-titles {}
+.oe-title {
+  font-family: 'Red Hat Display', sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  color: #2d3748;
+  letter-spacing: -0.2px;
+}
+.oe-subtitle {
+  font-size: 12px;
+  color: #4a5568;
+  margin-top: 2px;
+}
+.oe-close-btn {
+  width: 36px;
+  height: 36px;
+  border: 1px solid #e8e8e8;
+  background: #fafafa;
+  border-radius: 50%;
+  color: #4a5568;
+  font-size: 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+  line-height: 1;
+}
+.oe-close-btn:hover {
+  background: #f0f4f8;
+  color: #2d3748;
+  border-color: #d0d0d0;
+}
+
+/* ── Body ─────────────────────────────── */
+.oe-body {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* ── Mannequin Panel (левая) ──────────── */
+.oe-mannequin-panel {
+  width: 320px;
+  flex-shrink: 0;
+  background: #f0f4f8;
+  border-right: 1px solid #e8e8e8;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+.oe-mannequin-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #4a5568;
+  margin-bottom: 20px;
+  opacity: 0.7;
+}
+
+.oe-mannequin-svg {
+  width: 100%;
+  max-width: 200px;
+  height: auto;
+  filter: drop-shadow(0 4px 12px rgba(45,55,72,0.12));
+}
+
+/* ── Items Panel (правая) ─────────────── */
+.oe-items-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  padding: 20px 24px;
+  gap: 14px;
+  background: #fafafa;
+  scrollbar-width: thin;
+  scrollbar-color: #e8e8e8 transparent;
+}
+.oe-items-panel::-webkit-scrollbar { width: 4px; }
+.oe-items-panel::-webkit-scrollbar-track { background: transparent; }
+.oe-items-panel::-webkit-scrollbar-thumb { background: #e8e8e8; border-radius: 4px; }
+
+/* ── Slot (зона манекена) ─────────────── */
+.oe-slot {
+  background: #fff;
+  border: 1.5px solid #e8e8e8;
+  border-radius: 14px;
+  overflow: hidden;
+  transition: border-color 0.25s, box-shadow 0.25s;
+}
+.oe-slot.active {
+  border-color: rgba(26, 54, 34, 0.3);
+  box-shadow: 0 2px 12px rgba(26, 54, 34, 0.06);
+}
+
+.oe-slot-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 16px;
+  background: #fff;
+  border-bottom: 1px solid #f0f0f0;
+}
+.oe-slot-header-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+}
+.oe-slot-number {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #f0f4f8;
+  border: 1.5px solid #e8e8e8;
+  font-size: 11px;
+  font-weight: 700;
+  color: #4a5568;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.oe-slot.active .oe-slot-number {
+  background: #f0f7f0;
+  border-color: rgba(26, 54, 34, 0.25);
+  color: #1a3622;
+}
+.oe-slot-name {
+  font-family: 'Red Hat Display', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  color: #4a5568;
+}
+.oe-slot.active .oe-slot-name {
+  color: #1a3622;
+}
+.oe-slot-count {
+  font-size: 11px;
+  color: #4a5568;
+  background: #f0f4f8;
+  padding: 2px 8px;
+  border-radius: 20px;
+  border: 1px solid #e8e8e8;
+}
+
+/* ── Slot Content ─────────────────────── */
+.oe-slot-content {
+  padding: 14px 16px;
+}
+
+/* Пустой слот */
+.oe-slot-empty {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #a0aec0;
+  font-size: 13px;
+}
+.oe-slot-empty svg {
+  width: 16px;
+  height: 16px;
+  stroke: #a0aec0;
+  fill: none;
+  stroke-width: 1.5;
+  flex-shrink: 0;
+}
+
+/* Карточка товара */
+.oe-item-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  animation: oeItemIn 0.35s ease;
+}
+@keyframes oeItemIn {
+  from { opacity: 0; transform: translateX(10px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+.oe-item-img {
+  width: 52px;
+  height: 64px;
+  object-fit: cover;
+  border-radius: 10px;
+  background: #f0f4f8;
+  flex-shrink: 0;
+  border: 1px solid #e8e8e8;
+}
+.oe-item-info { flex: 1; min-width: 0; }
+.oe-item-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #2d3748;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.oe-item-cat {
+  font-size: 11px;
+  color: #4a5568;
+  margin-top: 3px;
+  text-transform: capitalize;
+}
+.oe-item-badge {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 20px;
+  background: #f0f7f0;
+  color: #1a3622;
+  border: 1px solid rgba(26, 54, 34, 0.2);
+  letter-spacing: 0.3px;
+}
+
+/* Кнопка удаления товара из редактора */
+.oe-remove-btn {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  border: 1.5px solid #e8e8e8;
+  background: #fafafa;
+  border-radius: 50%;
+  color: #a0aec0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.15s;
+}
+.oe-remove-btn svg {
+  width: 13px;
+  height: 13px;
+  stroke: currentColor;
+  flex-shrink: 0;
+}
+.oe-remove-btn:hover {
+  background: #fff1f1;
+  color: #e53e3e;
+  border-color: rgba(229, 62, 62, 0.4);
+  transform: scale(1.08);
+}
+.oe-remove-btn:active {
+  transform: scale(0.96);
+}
+
+/* ── Carousel ─────────────────────────── */
+.oe-carousel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.oe-carousel-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.oe-arrow {
+  width: 30px;
+  height: 30px;
+  border: 1.5px solid #e8e8e8;
+  background: #fff;
+  border-radius: 50%;
+  color: #4a5568;
+  font-size: 15px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+  flex-shrink: 0;
+}
+.oe-arrow:hover {
+  background: #f0f7f0;
+  color: #1a3622;
+  border-color: rgba(26, 54, 34, 0.35);
+}
+.oe-carousel-counter {
+  font-size: 12px;
+  color: #4a5568;
+  text-align: center;
+  flex: 1;
+}
+
+/* ── Footer ───────────────────────────── */
+.oe-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 28px;
+  background: #fff;
+  border-top: 1px solid #e8e8e8;
+  flex-shrink: 0;
+  gap: 12px;
+}
+.oe-btn {
+  padding: 11px 22px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: 'Red Hat Display', sans-serif;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  letter-spacing: 0.1px;
+}
+.oe-btn svg {
+  width: 15px;
+  height: 15px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.oe-btn-ghost {
+  border: 1.5px solid #e8e8e8;
+  background: #fafafa;
+  color: #4a5568;
+}
+.oe-btn-ghost:hover {
+  background: #f0f4f8;
+  border-color: #d0d5dd;
+  color: #2d3748;
+}
+.oe-btn-primary {
+  border: none;
+  background: #1a3622;
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(26, 54, 34, 0.22);
+}
+.oe-btn-primary:hover {
+  background: #24492e;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(26, 54, 34, 0.3);
+}
+.oe-btn-primary:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+/* ── Кнопка в корзине ─────────────────── */
+.oe-cart-btn {
+  width: 100%;
+  margin-top: 12px;
+  padding: 12px 16px;
+  background: #f0f7f0;
+  border: 1.5px solid rgba(26, 54, 34, 0.25);
+  border-radius: 10px;
+  color: #1a3622;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: 'Red Hat Display', sans-serif;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background 0.2s, border-color 0.2s, transform 0.15s, box-shadow 0.2s;
+  letter-spacing: 0.2px;
+}
+.oe-cart-btn svg {
+  width: 15px;
+  height: 15px;
+  stroke: #1a3622;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.oe-cart-btn:hover {
+  background: #e4f0e6;
+  border-color: rgba(26, 54, 34, 0.45);
+  transform: translateY(-1px);
+  box-shadow: 0 3px 10px rgba(26, 54, 34, 0.1);
+}
+.oe-cart-btn:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+/* ── SVG манекен: зоны ────────────────── */
+.oe-zone-body-fill {
+  fill: #e8edf2;
+  transition: fill 0.3s ease;
+}
+.oe-zone-body-stroke {
+  stroke: #c8d0da;
+  stroke-width: 1;
+  fill: none;
+  transition: stroke 0.3s ease;
+}
+.has-item .oe-zone-body-fill {
+  fill: #ddeee0;
+}
+.has-item .oe-zone-body-stroke {
+  stroke: #1a3622;
+  stroke-width: 1.5;
+}
+
+/* ── Адаптив ──────────────────────────── */
+@media (max-width: 720px) {
+  .oe-body { flex-direction: column; }
+  .oe-mannequin-panel {
+    width: 100%;
+    height: 200px;
+    border-right: none;
+    border-bottom: 1px solid #e8e8e8;
+    padding: 16px;
+  }
+  .oe-mannequin-svg { max-width: 120px; }
+  .oe-items-panel { padding: 14px 16px; }
+  .oe-footer { flex-direction: column; gap: 8px; }
+  .oe-btn { width: 100%; justify-content: center; }
+  .oe-header { padding: 16px 18px; }
+}
+
+@media (max-width: 480px) {
+  .oe-modal { border-radius: 14px; }
+  .oe-title { font-size: 15px; }
+}

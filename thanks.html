@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Заказ оформлен — Асгард</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@400;700;900&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="shared.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Work Sans', sans-serif;
+      background: #f6f6f4;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 0;
+    }
+
+    .thanks-card {
+      background: #fff;
+      border-radius: 24px;
+      padding: 60px 56px;
+      max-width: 520px;
+      width: calc(100% - 40px);
+      margin: auto 20px;
+      text-align: center;
+      box-shadow: 0 12px 60px rgba(0,0,0,0.08);
+      animation: cardIn 0.6s cubic-bezier(0.34,1.56,0.64,1) both;
+    }
+    @keyframes cardIn {
+      from { opacity: 0; transform: translateY(30px) scale(0.95); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .thanks-icon {
+      width: 80px;
+      height: 80px;
+      background: #f0f7f0;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 28px;
+      animation: iconPop 0.5s 0.3s cubic-bezier(0.34,1.56,0.64,1) both;
+    }
+    @keyframes iconPop {
+      from { transform: scale(0); }
+      to   { transform: scale(1); }
+    }
+    .thanks-icon svg {
+      width: 40px;
+      height: 40px;
+      stroke: #1a3622;
+      fill: none;
+      stroke-width: 2.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .thanks-logo {
+      font-family: 'Red Hat Display', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      color: #1a3622;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+      opacity: 0.6;
+    }
+
+    .thanks-title {
+      font-family: 'Red Hat Display', sans-serif;
+      font-size: 32px;
+      font-weight: 900;
+      color: #1a1a1a;
+      margin-bottom: 14px;
+      line-height: 1.15;
+    }
+
+    .thanks-subtitle {
+      font-size: 15px;
+      color: #666;
+      line-height: 1.6;
+      margin-bottom: 32px;
+    }
+
+    .thanks-order-num {
+      background: #f5f5f3;
+      border-radius: 12px;
+      padding: 16px 24px;
+      margin-bottom: 32px;
+      font-size: 14px;
+      color: #888;
+    }
+    .thanks-order-num strong {
+      display: block;
+      font-size: 18px;
+      font-weight: 800;
+      color: #1a1a1a;
+      letter-spacing: 1px;
+      margin-top: 4px;
+    }
+
+    .thanks-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .thanks-btn-primary {
+      display: block;
+      padding: 16px;
+      background: #1a3622;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .thanks-btn-primary:hover { background: #24492e; transform: translateY(-1px); }
+    .thanks-btn-secondary {
+      display: block;
+      padding: 14px;
+      border: 1.5px solid #e0e0e0;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #555;
+      text-decoration: none;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .thanks-btn-secondary:hover { border-color: #1a3622; color: #1a3622; }
+
+    @media (max-width: 480px) {
+      .thanks-card {
+        padding: 40px 24px;
+        border-radius: 16px;
+      }
+      .thanks-title {
+        font-size: 26px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="thanks-card">
+    <div class="thanks-logo">ASGARD</div>
+    <div class="thanks-icon">
+      <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+    </div>
+    <h1 class="thanks-title">Заказ оформлен!</h1>
+    <p class="thanks-subtitle">
+      Спасибо за покупку. Мы отправим подтверждение на ваш e-mail
+      и уведомим вас, когда заказ будет отправлен.
+    </p>
+    <div class="thanks-order-num">
+      Номер заказа
+      <strong id="orderNum">#ASG-000001</strong>
+    </div>
+    <div class="thanks-actions">
+      <a href="index.html" class="thanks-btn-primary">Продолжить покупки</a>
+      <a href="forHim.html" class="thanks-btn-secondary">Смотреть новые коллекции</a>
+    </div>
+  </div>
+
+  <footer class="sg-footer">
+    <div class="sg-footer-container">
+      
+      <div class="sg-footer-col sg-footer-brand">
+        <div class="sg-footer-logo-wrap">
+          <svg viewBox="0 0 100 100" class="sg-footer-logo-svg" aria-hidden="true">
+            <path d="M50 15 L80 25 V55 C80 72 68 85 50 90 C32 85 20 72 20 55 V25 Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M50 32 L65 70 M50 32 L35 70 M40 58 H60" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <span class="sg-footer-brand-name">ASGARD</span>
+      </div>
+
+      
+      <div class="sg-footer-col">
+        <h3>Контактные данные</h3>
+        <p class="sg-footer-label">Юр. адрес:</p>
+        <p class="sg-footer-value">127051, г. Москва, Петровский бульвар, д. 8, стр. 2</p>
+        
+        <p class="sg-footer-label sg-mt-12">Время работы:</p>
+        <p class="sg-footer-value">Пн-Чт: с 09:00 - 18:00<br>Пт: с 09:00 - 16:45<br>Сб-Вс: выходной</p>
+      </div>
+
+      
+      <div class="sg-footer-col">
+        <h3>Связь с нами:</h3>
+        <p class="sg-footer-value">
+          <a href="mailto:info@asgard-store.ru" class="sg-footer-link">info@asgard-store.ru</a>
+        </p>
+        <p class="sg-footer-value sg-mt-12">
+          <a href="tel:+74991901818" class="sg-footer-link">+7 (499) 190-18-18</a><br>
+          <a href="tel:+74956254348" class="sg-footer-link">+7 (495) 625-43-48</a><br>
+          <a href="tel:+74956254342" class="sg-footer-link">+7 (495) 625-43-42</a>
+        </p>
+      </div>
+    </div>
+
+    
+    <div class="sg-footer-bottom">
+      <div class="sg-footer-bottom-container">
+        <span class="sg-footer-copy">© Все права защищены, 2026</span>
+        <a href="#" class="sg-footer-policy">Политика обработки персональных данных</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Генерируем случайный номер заказа
+    const num = "#ASG-" + String(Math.floor(Math.random() * 900000) + 100000);
+    document.getElementById("orderNum").textContent = num;
+  </script>
+</body>
+</html>

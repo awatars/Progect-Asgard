@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Оформление заказа — Асгард</title>
+    <meta name="description" content="Оформление заказа в магазине Asgard Clothiers. Введите данные доставки и оплаты." />
+    <link rel="stylesheet" href="checkout.css" />
+    <link rel="stylesheet" href="shared.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:ital,wght@0,300..900;1,300..900&family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="outfit-editor.css">
+</head>
+  <body>
+
+    
+    <header class="co-header">
+      <a href="index.html" class="co-logo">ASGARD</a>
+      <div class="co-breadcrumb">
+        <span class="co-bc-step done">Корзина</span>
+        <span class="co-bc-sep">›</span>
+        <span class="co-bc-step active">Оформление</span>
+        <span class="co-bc-sep">›</span>
+        <span class="co-bc-step">Оплата</span>
+      </div>
+      <div class="co-header-lock">
+        <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        Безопасная оплата
+      </div>
+    </header>
+
+    <main class="co-main">
+
+      
+      <section class="co-form-section">
+
+        
+        <div class="co-block">
+          <div class="co-block-header">
+            <h2>Контакты</h2>
+            <a href="#" class="co-signin-link" id="coSigninLink">Войти</a>
+          </div>
+          <div class="co-field-wrap">
+            <input type="email" id="coEmail" class="co-input" placeholder=" " autocomplete="email" />
+            <label class="co-label" for="coEmail">E-mail</label>
+          </div>
+          <label class="co-checkbox-row">
+            <input type="checkbox" id="coNewsCheck" checked />
+            <span>Получать новости и специальные предложения</span>
+          </label>
+        </div>
+
+        
+        <div class="co-block">
+          <h2>Доставка</h2>
+
+          <div class="co-field-wrap co-select-wrap">
+            <select id="coCountry" class="co-input co-select">
+              <option value="ru">Россия (RU)</option>
+              <option value="ua">Украина (UA)</option>
+              <option value="by">Беларусь (BY)</option>
+              <option value="kz">Казахстан (KZ)</option>
+              <option value="de">Германия (DE)</option>
+              <option value="us">США (US)</option>
+            </select>
+            <label class="co-label active" for="coCountry">Страна / Регион</label>
+            <svg class="co-select-arrow" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+
+          <div class="co-row-2">
+            <div class="co-field-wrap">
+              <input type="text" id="coFirstName" class="co-input" placeholder=" " autocomplete="given-name" />
+              <label class="co-label" for="coFirstName">Имя</label>
+            </div>
+            <div class="co-field-wrap">
+              <input type="text" id="coLastName" class="co-input" placeholder=" " autocomplete="family-name" />
+              <label class="co-label" for="coLastName">Фамилия</label>
+            </div>
+          </div>
+
+          <div class="co-field-wrap">
+            <input type="text" id="coAddress" class="co-input" placeholder=" " autocomplete="street-address" />
+            <label class="co-label" for="coAddress">Адрес</label>
+          </div>
+
+          <div class="co-field-wrap">
+            <input type="text" id="coApartment" class="co-input" placeholder=" " />
+            <label class="co-label" for="coApartment">Квартира, офис и т.д. (необязательно)</label>
+          </div>
+
+          <div class="co-row-2">
+            <div class="co-field-wrap">
+              <input type="text" id="coPostal" class="co-input" placeholder=" " autocomplete="postal-code" />
+              <label class="co-label" for="coPostal">Почтовый индекс</label>
+            </div>
+            <div class="co-field-wrap">
+              <input type="text" id="coCity" class="co-input" placeholder=" " autocomplete="address-level2" />
+              <label class="co-label" for="coCity">Город</label>
+            </div>
+          </div>
+
+          <div class="co-field-wrap co-phone-wrap">
+            <input type="tel" id="coPhone" class="co-input" placeholder=" " autocomplete="tel" />
+            <label class="co-label" for="coPhone">Телефон (необязательно)</label>
+            <button class="co-phone-help" title="Зачем нужен телефон?">?</button>
+          </div>
+
+          <label class="co-checkbox-row">
+            <input type="checkbox" id="coSaveInfo" />
+            <span>Сохранить данные для следующего раза</span>
+          </label>
+        </div>
+
+        
+        <div class="co-block">
+          <h2>Способ доставки</h2>
+          <div class="co-shipping-options" id="coShippingOptions">
+            <div class="co-shipping-placeholder">
+              <svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13" rx="1"/><path d="M16 8h4l3 5v3h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+              Введите адрес доставки для просмотра доступных методов.
+            </div>
+          </div>
+        </div>
+
+        
+        <div class="co-block">
+          <h2>Оплата</h2>
+          <p class="co-secure-note">
+            <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            Все транзакции защищены и зашифрованы.
+          </p>
+
+          <div class="co-payment-options">
+            <label class="co-payment-option selected" id="poptCard">
+              <input type="radio" name="payment" value="card" checked />
+              <span class="co-payment-label">Банковская карта</span>
+              <div class="co-payment-icons">
+                <span class="co-card-icon visa">VISA</span>
+                <span class="co-card-icon mc">MC</span>
+                <span class="co-card-icon mir">МИР</span>
+              </div>
+            </label>
+
+            <div class="co-card-fields" id="coCardFields">
+              <div class="co-field-wrap">
+                <input type="text" id="coCardNum" class="co-input" placeholder=" " maxlength="19" />
+                <label class="co-label" for="coCardNum">Номер карты</label>
+                <svg class="co-card-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              </div>
+              <div class="co-row-2">
+                <div class="co-field-wrap">
+                  <input type="text" id="coCardExp" class="co-input" placeholder=" " maxlength="5" />
+                  <label class="co-label" for="coCardExp">Срок (ММ/ГГ)</label>
+                </div>
+                <div class="co-field-wrap">
+                  <input type="text" id="coCardCvv" class="co-input" placeholder=" " maxlength="3" />
+                  <label class="co-label" for="coCardCvv">CVV</label>
+                </div>
+              </div>
+              <div class="co-field-wrap">
+                <input type="text" id="coCardName" class="co-input" placeholder=" " />
+                <label class="co-label" for="coCardName">Имя на карте</label>
+              </div>
+            </div>
+
+            <label class="co-payment-option" id="poptSbp">
+              <input type="radio" name="payment" value="sbp" />
+              <span class="co-payment-label">СБП (Система быстрых платежей)</span>
+              <span class="co-payment-badge sbp">СБП</span>
+            </label>
+
+            <label class="co-payment-option" id="poptCash">
+              <input type="radio" name="payment" value="cash" />
+              <span class="co-payment-label">Наличные при получении</span>
+              <svg class="co-payment-icon-sm" viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+            </label>
+          </div>
+        </div>
+
+        
+        <div class="co-block">
+          <h2>Адрес выставления счёта</h2>
+          <div class="co-billing-options">
+            <label class="co-billing-option selected" id="boptSame">
+              <input type="radio" name="billing" value="same" checked />
+              <span>Совпадает с адресом доставки</span>
+            </label>
+            <label class="co-billing-option" id="boptDiff">
+              <input type="radio" name="billing" value="different" />
+              <span>Использовать другой адрес</span>
+            </label>
+          </div>
+        </div>
+
+        
+        <button class="co-pay-btn" id="coPayBtn">
+          <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          Оплатить сейчас
+        </button>
+
+      </section>
+
+      
+      <aside class="co-summary">
+        <div class="co-summary-inner">
+
+          
+          <div class="co-summary-items" id="coSummaryItems">
+            
+          </div>
+
+          
+          <div class="co-discount-row">
+            <div class="co-discount-input-wrap">
+              <input type="text" id="coDiscountCode" class="co-discount-input" placeholder="Промокод или подарочная карта" />
+              <button class="co-discount-btn" id="coApplyDiscount">Применить</button>
+            </div>
+          </div>
+
+          
+          <div class="co-totals">
+            <div class="co-total-row">
+              <span class="co-total-label" id="coSubtotalLabel">Подытог · 0 товаров</span>
+              <span class="co-total-val" id="coSubtotal">—</span>
+            </div>
+            <div class="co-total-row">
+              <span class="co-total-label">Доставка</span>
+              <span class="co-total-val co-shipping-val" id="coShipping">Введите адрес</span>
+            </div>
+            <div class="co-total-row co-grand">
+              <span class="co-total-label-bold">Итого</span>
+              <span class="co-total-grand" id="coGrandTotal">—</span>
+            </div>
+          </div>
+
+        </div>
+      </aside>
+
+    </main>
+
+    <script type="module" src="js/pages/CheckoutPage.js"></script>
+  </body>
+</html>
